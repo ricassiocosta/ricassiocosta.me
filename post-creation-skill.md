@@ -52,14 +52,14 @@ Todo novo post DEVE seguir o mesmo esqueleto HTML. Não invente novas classes; u
     <header class="site-header">
         <div class="container header-inner">
             <h4 class="site-logo">
-                <a href="../../../../index.html">ricassiocosta.me</a>
+                <a href="../../../../index">ricassiocosta.me</a>
             </h4>
             <!-- Menu mobile toggle omisso aqui por brevidade, copie de um index.html existente -->
             <nav class="main-navigation">
                 <ul>
-                    <li><a href="../../../../index.html">About</a></li>
+                    <li><a href="../../../../index">About</a></li>
                     <li class="current-menu-item"><a href="../../../../posts/">Blog</a></li>
-                    <li><a href="../../../../contacts/index.html">Contacts</a></li>
+                    <li><a href="../../../../contacts/index">Contacts</a></li>
                 </ul>
             </nav>
         </div>
