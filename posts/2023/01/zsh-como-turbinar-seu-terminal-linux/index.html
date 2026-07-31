@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zsh: como turbinar seu terminal linux! – Ricassio Costa</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600&display=swap" rel="stylesheet">
+    
+    <link rel="icon" type="image/png" href="../../../../favicon.png">
+    <link rel="shortcut icon" href="../../../../favicon.ico">
+    <link rel="stylesheet" href="../../../../css/style.css">
+    <style>
+        .post-container { max-width: 960px; margin: 0 auto; }
+        .post-header { margin-bottom: 2rem; text-align: center; }
+        .post-meta { color: var(--color-text-light); margin-top: 1rem; display: flex; justify-content: center; align-items: center; text-align: center; }
+        .post-content img { max-width: 100%; height: auto; border-radius: 8px; margin: 2rem auto; display: block; }
+        .post-content figure { text-align: center; margin: 2rem auto; }
+        .post-content h2, .post-content h3 { margin-top: 2rem; }
+        .post-content p { margin-bottom: 1.5rem; }
+        .post-content pre { background: var(--color-bg-light); padding: 1rem; overflow-x: auto; border-radius: 8px; margin-bottom: 1.5rem; }
+        .post-content ul, .post-content ol { margin-left: 2rem; margin-bottom: 1.5rem; }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <h4 class="site-logo">
+                <a href="../../../../index.html">ricassiocosta.me</a>
+            </h4>
+            <button type="button" class="menu-toggle" aria-expanded="false" aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 13h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1zM3 7h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1zM3 19h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1z"></path>
+                </svg>
+            </button>
+            <nav class="main-navigation">
+                <ul>
+                    <li><a href="../../../../index.html">About</a></li>
+                    <li class="current-menu-item"><a href="../../../../posts/">Blog</a></li>
+                    <li><a href="../../../../contacts/index.html">Contacts</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container post-container">
+            <header class="post-header">
+                <h1>Zsh: como turbinar seu terminal linux!</h1>
+                <div class="post-meta">Published on January 27, 2023</div>
+            </header>
+            <div class="post-content">
+                <figure class="wp-block-image aligncenter size-large"><img decoding="async" src="https://raw.githubusercontent.com/ricassiocosta/ricassiocosta.me-assets/main/posts/zsh-como-turbinar-seu-terminal-linux/terminal.png" alt="Terminal com zsh "></figure>
+
+
+
+<h2 class="wp-block-heading">Instalando o Zsh</h2>
+
+
+
+<p class="has-text-align-justify has-text-color wp-block-paragraph" style="color:#3b3b3b">No dia a dia do desenvolvedor é comum ser preciso utilizar um mesmo comando (ou suas variações – geralmente bem semelhantes) repetidamente. Ter um terminal que auto complete e faça sugestões do complemento do comando que estamos digitando é algo mais que essencial, uma vez que alguns comandos são realmente grandes e erros de digitação são bem comuns. Felizmente existem ferramentas que nos proporcionam essas e outras funcionalidades, como contexto de cores e integração com o Git, por exemplo. Essa última é bem útil para quem trabalha com vários repositórios e branches. Mas vamos ao que interessante:</p>
+
+
+
+<p class="has-text-align-justify has-text-color wp-block-paragraph" style="color:#3b3b3b">O primeiro passo deste tutorial é instalar o Zsh shell, uma versão extendida do bash com suporte a plugins e temas. Existem inúmeras formas de se fazer isso, mas se você estiver em um Ubuntu ou alguma distribuição derivada do Debian, basta executar o seguinte comando:</p>
+
+
+
+<pre class="wp-block-code"><code>$ sudo apt install zsh</code></pre>
+
+
+
+<p class="has-text-align-justify has-text-color wp-block-paragraph" style="color:#3b3b3b">Se não for o seu caso, basta entrar <strong><a href="https://github.com/ohmyzsh/ohmyzsh/wiki/Installing-ZSH" target="_blank" rel="noreferrer noopener">nesse link</a></strong> e procurar como instalar na sua distribuição.</p>
+
+
+
+<p class="has-text-align-justify has-text-color wp-block-paragraph" style="color:#3b3b3b">Depois de instalado, você deveria conseguir executar o seguinte comando:</p>
+
+
+
+<pre class="wp-block-code"><code>$ zsh --version</code></pre>
+
+
+
+<p class="has-text-align-justify has-text-color wp-block-paragraph" style="color:#3b3b3b">Caso o retorno desse comando seja a versão instalada, então a instalação foi realizada com sucesso. Vamos para o próximo passo:</p>
+
+
+
+<h2 class="wp-block-heading">Instalando o Oh My Zsh</h2>
+
+
+
+<p class="has-text-align-justify has-text-color wp-block-paragraph" style="color:#3b3b3b">O Oh My Zsh é um framework que permite a instalação de temas, plugins e gerenciar as configurações do seu terminal. Para instalá-lo, você precisará executar o seguinte comando:</p>
+
+
+
+<pre class="wp-block-code"><code>$ sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+</code></pre>
+
+
+
+<p class="has-text-align-justify has-text-color wp-block-paragraph" style="color:#3b3b3b">Agora ao reiniciar o seu terminal, perceberá que ele já estará com uma aparência diferente. Vamos seguir.</p>
+
+
+
+<p class="has-text-align-justify has-text-color wp-block-paragraph" style="color:#3b3b3b"><strong>Importante!</strong> A partir desse momento, você passará a usar o arquivo <strong>~/.zshrc</strong> ao invés do <strong>~/.bashrc</strong> para configurar variáveis de ambiente ou modificações no seu terminal.</p>
+
+
+
+<h2 class="wp-block-heading">Instalando o tema Spaceship</h2>
+
+
+
+<p class="has-text-align-justify has-text-color wp-block-paragraph" style="color:#3b3b3b">Nesta etapa será necessário ter o Git instalado, caso não tenha execute o seguinte comando:</p>
+
+
+
+<pre class="wp-block-code"><code>$ sudo apt install git</code></pre>
+
+
+
+<p class="has-text-align-justify has-text-color wp-block-paragraph" style="color:#3b3b3b">Com o Git instalado, execute o seguinte comando:</p>
+
+
+
+<pre class="wp-block-code"><code>git clone https://github.com/denysdovhan/spaceship-prompt.git "$ZSH_CUSTOM/themes/spaceship-prompt"
+</code></pre>
+
+
+
+<p class="has-text-align-justify has-text-color wp-block-paragraph" style="color:#3b3b3b">Esse comando irá clonar o repositório do Spaceship na pasta de temas. Agora será preciso criar um link simbólico apontando para o arquivo de temas:</p>
+
+
+
+<pre class="wp-block-code"><code>ln -s "$ZSH_CUSTOM/themes/spaceship-prompt/spaceship.zsh-theme" "$ZSH_CUSTOM/themes/spaceship.zsh-theme"
+</code></pre>
+
+
+
+<p class="has-text-align-justify has-text-color wp-block-paragraph" style="color:#3b3b3b">Agora abra o arquivo ~/.zshrc e altere a linha que a variável ZSH_THEME está sendo declarada para “spaceship”:</p>
+
+
+
+<pre class="wp-block-code"><code>ZSH_THEME="spaceship"</code></pre>
+
+
+
+<p class="has-text-align-justify has-text-color wp-block-paragraph" style="color:#3b3b3b">Reinicie o terminal.</p>
+
+
+
+<p class="has-text-align-justify has-text-color wp-block-paragraph" style="color:#3b3b3b">E para finalizar essa etapa, abra o arquivo ~/.zshrc novamente e adicione as seguintes linhas no fim do arquivo:</p>
+
+
+
+<pre class="wp-block-code"><code>SPACESHIP_PROMPT_ORDER=(
+  user          # Username section
+  dir           # Current directory section
+  host          # Hostname section
+  git           # Git section (git_branch + git_status)
+  hg            # Mercurial section (hg_branch  + hg_status)
+  exec_time     # Execution time
+  line_sep      # Line break
+  jobs          # Background jobs indicator
+  exit_code     # Exit code section
+  char          # Prompt character
+)
+SPACESHIP_USER_SHOW=always
+SPACESHIP_PROMPT_ADD_NEWLINE=false
+SPACESHIP_CHAR_SYMBOL="❯"
+SPACESHIP_CHAR_SUFFIX=" "</code></pre>
+
+
+
+<h2 class="wp-block-heading">Instalando o Zinit</h2>
+
+
+
+<p class="has-text-align-justify has-text-color wp-block-paragraph" style="color:#3b3b3b">O Zinit é um gerenciador de plugins que irá nos permitir instalar alguns plugins que irão nos dar muita produtividade no dia a dia, como auto complete, por exemplo.</p>
+
+
+
+<p class="has-text-align-justify has-text-color wp-block-paragraph" style="color:#3b3b3b">Para instalá-lo, basta executar o seguinte comando:</p>
+
+
+
+<pre class="wp-block-code"><code>$ bash -c "$(curl --fail --show-error --silent --location https://raw.githubusercontent.com/zdharma-continuum/zinit/HEAD/scripts/install.sh)"</code></pre>
+
+
+
+<p class="has-text-align-justify has-text-color wp-block-paragraph" style="color:#3b3b3b">E para finalizar, basta abrir o arquivo ~/.zshrc novamente e adicionar essas linhas no final do arquivo:</p>
+
+
+
+<pre class="wp-block-code"><code>zinit light zdharma/fast-syntax-highlighting
+zinit light zsh-users/zsh-autosuggestions
+zinit light zsh-users/zsh-completions</code></pre>
+
+
+
+<p class="has-text-align-justify has-text-color wp-block-paragraph" style="color:#3b3b3b">Ao reiniciar o terminal, perceberá que o Zinit irá baixar os plugins automaticamente.</p>
+
+
+
+<p class="has-text-align-justify has-text-color wp-block-paragraph" style="color:#3b3b3b">Prontinho! Agora você terá um terminal que conseguirá te ajudar bastante no dia a dia, terá um ótimo aspecto visual e ainda tem uma boa integração com o Git, mostrando em que branch e o status do repositório atual.</p>
+
+
+
+<h2 class="wp-block-heading">Dica extra</h2>
+
+
+
+<p class="has-text-align-justify has-text-color wp-block-paragraph" style="color:#3b3b3b">Uma dica para produtividade sempre gosto de passar para frente é instalação do Terminator. Um terminal que, entre outras coisas, te permitirá dividir a tela em novas instâncias, o que facilita e muito para quem gosta de visualizar muitos terminais ao mesmo tempo.</p>
+
+
+
+<p class="has-text-align-justify has-text-color wp-block-paragraph" style="color:#3b3b3b">Em outro artigo descreverei como configurei meu ambiente de desenvolvimento completo. </p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Copyright © 2026 Ricassio Costa</p>
+        </div>
+    </footer>
+    <script src="../../../../js/script.js"></script>
+</body>
+</html>

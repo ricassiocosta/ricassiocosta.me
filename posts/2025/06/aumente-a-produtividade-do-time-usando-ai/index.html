@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Como usei MCP Servers + GenAI pra acelerar em 70% uma tarefa crítica (que todo mundo odiava) – Ricassio Costa</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600&display=swap" rel="stylesheet">
+    
+    <link rel="icon" type="image/png" href="../../../../favicon.png">
+    <link rel="shortcut icon" href="../../../../favicon.ico">
+    <link rel="stylesheet" href="../../../../css/style.css">
+    <style>
+        .post-container { max-width: 960px; margin: 0 auto; }
+        .post-header { margin-bottom: 2rem; text-align: center; }
+        .post-meta { color: var(--color-text-light); margin-top: 1rem; display: flex; justify-content: center; align-items: center; text-align: center; }
+        .post-content img { max-width: 100%; height: auto; border-radius: 8px; margin: 2rem auto; display: block; }
+        .post-content figure { text-align: center; margin: 2rem auto; }
+        .post-content h2, .post-content h3 { margin-top: 2rem; }
+        .post-content p { margin-bottom: 1.5rem; }
+        .post-content pre { background: var(--color-bg-light); padding: 1rem; overflow-x: auto; border-radius: 8px; margin-bottom: 1.5rem; }
+        .post-content ul, .post-content ol { margin-left: 2rem; margin-bottom: 1.5rem; }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <h4 class="site-logo">
+                <a href="../../../../index.html">ricassiocosta.me</a>
+            </h4>
+            <button type="button" class="menu-toggle" aria-expanded="false" aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 13h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1zM3 7h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1zM3 19h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1z"></path>
+                </svg>
+            </button>
+            <nav class="main-navigation">
+                <ul>
+                    <li><a href="../../../../index.html">About</a></li>
+                    <li class="current-menu-item"><a href="../../../../posts/">Blog</a></li>
+                    <li><a href="../../../../contacts/index.html">Contacts</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container post-container">
+            <header class="post-header">
+                <h1>Como usei MCP Servers + GenAI pra acelerar em 70% uma tarefa crítica (que todo mundo odiava)</h1>
+                <div class="post-meta">Published on June 21, 2025</div>
+            </header>
+            <div class="post-content">
+                <figure class="wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-1 is-layout-flex wp-block-gallery-is-layout-flex">
+<figure class="wp-block-image size-large"><img fetchpriority="high" decoding="async" width="1024" height="512" data-id="416" src="../../../../assets/images/2025/06/robots-1024x512.jpg" alt="produtividade com GenAI" class="wp-image-416" srcset="../../../../assets/images/2025/06/robots-1024x512.jpg 1024w, ../../../../assets/images/2025/06/robots-300x150.jpg 300w, ../../../../assets/images/2025/06/robots-768x384.jpg 768w, ../../../../assets/images/2025/06/robots-1536x768.jpg 1536w, ../../../../assets/images/2025/06/robots-2048x1024.jpg 2048w" sizes="(max-width: 1024px) 100vw, 1024px"></figure>
+</figure>
+
+
+
+<h2 class="wp-block-heading">O problema</h2>
+
+
+
+<p class="wp-block-paragraph">Se você trabalha numa empresa com R&amp;D no Brasil, que utiliza-se da Lei de Informática para conseguir benefícios fiscais, provavelmente sabe que cada empresa precisa escrever um relatório gigantesco das atividades realizadas durante o ano fiscal para justificar e provar o desenvolvimento de tecnologia. Caso esse relatório não seja entregue, ou não consiga provar o valor da pesquisa, os benefícios fiscais dados são revogados e a empresa precisa realizar pagamento retroativo do que não foi pago (e com reajuste). Portanto, é um relatório crítico (mesmo com impacto na produtividade).</p>
+
+
+
+<p class="wp-block-paragraph">Dito isto, geralmente (pelo menos nas empresas que trabalhei até hoje) é o próprio time de engenharia quem é responsável por escrever esse relatório para cada atividade concluída durante o ano. Como você deve imaginar, esta é uma tarefa metódica, chata e que consome um tempo considerável para ser feita. Principalmente durante a fase de revisão, que temos que revisitar esses relatórios e fechar alguns pontos em abertos e/ou melhorar o texto em geral.</p>
+
+
+
+<p class="wp-block-paragraph">Já vi diferentes formas de lidar com essa questão. Seja reservando um momento no final de cada sprint, para que os engenheiros escrevam o relatório das atividades fechadas durante a sprint, ou para o trimestre, ou até para o ano (aqui é uma loucura completa).</p>
+
+
+
+<p class="wp-block-paragraph">Nem sempre esse esquema de reservar um momento vai funcionar, seja por prioridade com outras atividades mais urgentes, ou por conflito de agendas, whatever. O ponto é: via de regra, essa é o tipo de atividade que vai acumular. Agora imagina você ter que escrever um relatório bem descritivo, dos motivos, desafios, aprendizados e resultados de uma atividade que você fechou há 3 meses? Em resumo: não é uma atividade trivial. Já vi times inteiros parar por DIAS para conseguir entregar o relatório dentro do prazo, o que é desastre para a produtividade do time.</p>
+
+
+
+<h2 class="wp-block-heading">Como resolvi esse problema? GenAI!</h2>
+
+
+
+<p class="wp-block-paragraph">No momento em que escrevo esse post (em Junho de 2025), eu tenho passado as últimas semanas imerso em ferramentas de GenAI, tanto voltado para uso geral, quanto focado no ambiente de desenvolvimento. E, percebendo o poder que a GenAI traz para a mesa, principalmente com o advento do protocolo <a href="https://modelcontextprotocol.io/introduction">MCP</a> e quão rápido as empresas adotaram essa tecnologia e implementaram MCP Servers para os seus produtos, eu percebi que com o prompt correto, eu poderia mitigar (ou até resolver de vez) essa dor que o time inteiro estava sentindo.</p>
+
+
+
+<h3 class="wp-block-heading">MCP Servers</h3>
+
+
+
+<p class="wp-block-paragraph">Se você não sabe o que é MCP ou MCP servers, eu recomendo FORTEMENTE que você leia o <a href="https://www.anthropic.com/news/model-context-protocol">artigo introdutório</a> da Anthropic (empresa responsável pela definição do protocolo). Embora seja um tópico bem novo, já tem muito conteúdo sobre na internet e vídeos inteiros no YouTube explicando o seu funcionamento e como integrá-los no seu dia a dia.</p>
+
+
+
+<p class="wp-block-paragraph">De forma BEEEM resumida, você pode pensar nos MCP Servers como uma forma de integrar um serviço com uma LLM. Por exemplo:</p>
+
+
+
+<p class="wp-block-paragraph">Imagine que você pudesse integrar a sua conta da Netflix com o seu ChatGPT. E, de repente, você pudesse perguntar ao ChatGPT em qual episódio você parou de assistir aquela série, ou pedir para ele adicionar um filme na sua lista de “assistir mais tarde”, ou perguntar se um conteúdo está disponível ou não. Tudo isso diretamente no ChatGPT.</p>
+
+
+
+<h3 class="wp-block-heading">GenAI</h3>
+
+
+
+<p class="wp-block-paragraph">Há essa altura do campeonato, imagino que praticamente todo ser humano, querendo ou não, já ouviu falar e sabe minimamente do que se trata IA Gerativa. Portanto, não vou me alongar aqui. O importante é saber que utilizando essa tecnologia, conseguimos gerar praticamente qualquer tipo de conteúdo que temos disponível hoje na internet. E os principais modelos disponíveis no mercado são <strong>especialistas </strong>em gerar texto.</p>
+
+
+
+<h3 class="wp-block-heading">A solução</h3>
+
+
+
+<p class="wp-block-paragraph">Se você acompanhou o raciocínio, você já sacou a brincadeira. De um lado temos uma tecnologia que é especialista em gerar texto e do outro temos outra tecnologia que permite conectar a primeira com serviços terceiros. Para aqueles que ainda não pegaram:</p>
+
+
+
+<p class="wp-block-paragraph">E se eu usasse MCP Servers para conseguir buscas todas as informações relacionadas a uma atividade específica (Pull Requests, tíquetes no Jira, documentações, comentários, etc.) e pedir para uma LLM gerar o relatório da atividade?</p>
+
+
+
+<p class="wp-block-paragraph">Bingo!</p>
+
+
+
+<h3 class="wp-block-heading">Prompt Engineering</h3>
+
+
+
+<p class="wp-block-paragraph">Se você tentar replicar isso, você vai perceber que toda a dificuldade do processo estará concentrada na definição do prompt, para garantir que ele gere o relatório no formato correto, usando as fontes corretas, respondendo as perguntas corretas, no tom correto. Isso pode parecer trivial, mas se você quiser um mínimo de padrão nas respostas e nos relatórios gerados para minimizar o trabalho de ajuste manual e facilitar a revisão, você precisará de um prompt bem redondo.</p>
+
+
+
+<h3 class="wp-block-heading">O resultado</h3>
+
+
+
+<p class="wp-block-paragraph">Indo direto ao ponto: </p>
+
+
+
+<p class="wp-block-paragraph">Para escrever o relatório de uma atividade média que atingisse todos os critério do texto, um engenheiro poderia levar entre 7 e 10 minutos. Esse número pode ser ainda maior, dependendo do quão antiga e difusa for as informações necessárias para criar o relatório.</p>
+
+
+
+<p class="wp-block-paragraph">Utilizando a solução proposta usando MCP Servers e GenAI: 2 minutos. Tudo o que engenheiro precisa fazer é pegar os links necessários, rodar o prompt e revisar o resultado. Com o nível de maturidade atual do prompt, revisões (quando necessárias) são mínimas.</p>
+
+
+
+<p class="wp-block-paragraph">Claro, usar apenas um prompt ainda não é a melhor forma de resolver esse problema. Se você tem conhecimento de Agentes de IA, você já deve tá pensando que isso poderia ser facilmente uma malha de agentes, cada um responsável por parte da tarefa e no fim já ter isso gerado de forma totalmente automatizada. Sim, concordo, mas tudo é custo e tempo de implementar. Se você conseguir fazer algo parecido, me conta que quero saber!</p>
+
+
+
+<p class="wp-block-paragraph">Enfim…<br>O impacto que essa solução, relativamente simples, irá trazer a longo prazo na produtividade (e na moral) do time é gigantesco. E essa é apenas UMA das soluções que podemos implementar com esse tipo de tecnologia.</p>
+
+
+
+<p class="wp-block-paragraph">Se você, assim como eu, se interessa por esse tipo de conteúdo, me chama no <a href="https://www.linkedin.com/in/ricassiocosta/" data-type="link" data-id="https://www.linkedin.com/in/ricassiocosta/">LinkedIn</a> e vamos trocar figurinhas!<br>Dê uma olhada também nos <a href="http://192.168.15.110/posts/" data-type="link" data-id="http://192.168.15.110/posts/">meus outros artigos</a>!</p>
+
+
+
+<ul class="wp-block-social-links is-layout-flex wp-block-social-links-is-layout-flex"><li class="wp-social-link wp-social-link-linkedin wp-block-social-link"><a href="https://www.linkedin.com/in/ricassiocosta/" class="wp-block-social-link-anchor"><svg width="24" height="24" viewbox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M19.7,3H4.3C3.582,3,3,3.582,3,4.3v15.4C3,20.418,3.582,21,4.3,21h15.4c0.718,0,1.3-0.582,1.3-1.3V4.3 C21,3.582,20.418,3,19.7,3z M8.339,18.338H5.667v-8.59h2.672V18.338z M7.004,8.574c-0.857,0-1.549-0.694-1.549-1.548 c0-0.855,0.691-1.548,1.549-1.548c0.854,0,1.547,0.694,1.547,1.548C8.551,7.881,7.858,8.574,7.004,8.574z M18.339,18.338h-2.669 v-4.177c0-0.996-0.017-2.278-1.387-2.278c-1.389,0-1.601,1.086-1.601,2.206v4.249h-2.667v-8.59h2.559v1.174h0.037 c0.356-0.675,1.227-1.387,2.526-1.387c2.703,0,3.203,1.779,3.203,4.092V18.338z"></path></svg><span class="wp-block-social-link-label screen-reader-text">LinkedIn</span></a></li></ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Copyright © 2026 Ricassio Costa</p>
+        </div>
+    </footer>
+    <script src="../../../../js/script.js"></script>
+</body>
+</html>

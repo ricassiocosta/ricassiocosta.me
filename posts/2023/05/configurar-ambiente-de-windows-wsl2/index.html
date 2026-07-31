@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Como configurar ambiente de desenvolvimento Windows com WSL2 – Ricassio Costa</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600&display=swap" rel="stylesheet">
+    
+    <link rel="icon" type="image/png" href="../../../../favicon.png">
+    <link rel="shortcut icon" href="../../../../favicon.ico">
+    <link rel="stylesheet" href="../../../../css/style.css">
+    <style>
+        .post-container { max-width: 960px; margin: 0 auto; }
+        .post-header { margin-bottom: 2rem; text-align: center; }
+        .post-meta { color: var(--color-text-light); margin-top: 1rem; display: flex; justify-content: center; align-items: center; text-align: center; }
+        .post-content img { max-width: 100%; height: auto; border-radius: 8px; margin: 2rem auto; display: block; }
+        .post-content figure { text-align: center; margin: 2rem auto; }
+        .post-content h2, .post-content h3 { margin-top: 2rem; }
+        .post-content p { margin-bottom: 1.5rem; }
+        .post-content pre { background: var(--color-bg-light); padding: 1rem; overflow-x: auto; border-radius: 8px; margin-bottom: 1.5rem; }
+        .post-content ul, .post-content ol { margin-left: 2rem; margin-bottom: 1.5rem; }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <h4 class="site-logo">
+                <a href="../../../../index.html">ricassiocosta.me</a>
+            </h4>
+            <button type="button" class="menu-toggle" aria-expanded="false" aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 13h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1zM3 7h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1zM3 19h18c0.552 0 1-0.448 1-1s-0.448-1-1-1h-18c-0.552 0-1 0.448-1 1s0.448 1 1 1z"></path>
+                </svg>
+            </button>
+            <nav class="main-navigation">
+                <ul>
+                    <li><a href="../../../../index.html">About</a></li>
+                    <li class="current-menu-item"><a href="../../../../posts/">Blog</a></li>
+                    <li><a href="../../../../contacts/index.html">Contacts</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <div class="container post-container">
+            <header class="post-header">
+                <h1>Como configurar ambiente de desenvolvimento Windows com WSL2</h1>
+                <div class="post-meta">Published on May 1, 2023</div>
+            </header>
+            <div class="post-content">
+                <h3 class="wp-block-heading">Como instalar o WSL</h3>
+
+
+
+<p class="has-text-align-justify has-ast-global-color-8-color has-text-color wp-block-paragraph">Para instalar o WSL, basta abrir o painel de controle do Windows, vá na sessão de “programas” e clique em “Ativar ou desativar recursos”</p>
+
+
+
+<figure class="wp-block-image aligncenter size-large is-resized"><img fetchpriority="high" decoding="async" src="https://raw.githubusercontent.com/ricassiocosta/ricassiocosta.me-assets/main/posts/configurar-ambiente-de-windows-wsl2/windows-program-and-resources.png" alt="" style="width:751px;height:336px" width="751" height="336"></figure>
+
+
+
+<p class="has-text-align-justify has-ast-global-color-8-color has-text-color wp-block-paragraph">Uma lista de recursos será exibida, procure por “Subsistema do Windows para Linux” e ative</p>
+
+
+
+<figure class="wp-block-image aligncenter size-large"><img decoding="async" src="https://raw.githubusercontent.com/ricassiocosta/ricassiocosta.me-assets/main/posts/configurar-ambiente-de-windows-wsl2/activating-wsl.png" alt="Ativando o WSL nos recursos do Windows"></figure>
+
+
+
+<p class="has-text-align-justify has-ast-global-color-8-color has-text-color wp-block-paragraph">Depois, basta reiniciar o sistema (este é um bom momento para ativar o suporte a virtualização na BIOS, caso já não o tenha feito). Com isso, já será possível instalar o Ubuntu no seu Windows. Para isso, abra a Microsoft Store e procure por “Ubuntu” e instale a versão LTS disponível no momento.</p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" src="https://raw.githubusercontent.com/ricassiocosta/ricassiocosta.me-assets/main/posts/configurar-ambiente-de-windows-wsl2/ubuntu-windows-store.png" alt=""></figure>
+
+
+
+<p class="has-text-align-justify has-ast-global-color-8-color has-text-color wp-block-paragraph">Aproveite que está na Store e procure por “Windows Terminal” e instale caso já não o tenha feito. Agora, com abra o terminal como administrador e execute o comando abaixo para ativar o suporte a virtualização no Windows:</p>
+
+
+
+<pre class="wp-block-code has-ast-global-color-2-color has-text-color"><code>dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart</code></pre>
+
+
+
+<p class="has-text-align-justify has-ast-global-color-8-color has-text-color wp-block-paragraph">Reinicie o Windows. Depois, basta abrir o terminal e abrir o Ubuntu e ele começará o processo de instalação. Caso esteja com algum erro, tente seguir os passos descritos <a href="https://learn.microsoft.com/en-us/windows/wsl/install" target="_blank" rel="noreferrer noopener">nesse tutorial da Microsoft</a>.</p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" src="https://raw.githubusercontent.com/ricassiocosta/ricassiocosta.me-assets/main/posts/configurar-ambiente-de-windows-wsl2/wsl-installing.png" alt=""></figure>
+
+
+
+<p class="has-text-align-justify has-ast-global-color-8-color has-text-color wp-block-paragraph">Em seguida será pedido que você defina um nome de usuário e senha e pronto! Sistema instalado.</p>
+
+
+
+<p class="has-text-align-justify has-ast-global-color-8-color has-text-color wp-block-paragraph">Agora vamos para o ferramental essencial para qualquer desenvolvedor, independente de stack. Antes de mais nada, garanta que seu Ubuntu esteja atualizado, para isso basta executar o comando abaixo:</p>
+
+
+
+<pre class="wp-block-code has-ast-global-color-2-color has-text-color"><code>sudo apt update &amp;&amp; sudo apt upgrade</code></pre>
+
+
+
+<p class="has-text-align-justify has-ast-global-color-8-color has-text-color wp-block-paragraph">Feito isso, nesse momento recomendo fortemente que siga o tutorial <a href="http://192.168.15.110/2023/01/zsh-como-turbinar-seu-terminal-linux/" target="_blank" rel="noreferrer noopener">dessa página</a> para configurar seu terminal, isso facilitará (e muito) a sua vida e aumentará sua produtividade lidando com terminais, provendo autocomplete e sugestões baseadas no histórico de comando, além de fornecer uma excelente estilização. Super recomendo!</p>
+
+
+
+<p class="has-text-align-justify has-black-color has-text-color wp-block-paragraph">Com Ubuntu atualizado e terminal configurado, vamos para o Docker. Primeiro instale os pré-requisitos:</p>
+
+
+
+<pre class="wp-block-code has-ast-global-color-2-color has-text-color"><code>sudo apt remove docker docker-engine docker.io containerd runc
+sudo apt-get install \
+    apt-transport-https \
+    ca-certificates \
+    curl \
+    gnupg \
+    lsb-release
+</code></pre>
+
+
+
+<p class="has-ast-global-color-8-color has-text-color wp-block-paragraph">Adicione o repositório do Docker na lista de repositórios do Ubuntu</p>
+
+
+
+<pre class="wp-block-code has-ast-global-color-2-color has-text-color"><code>curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+echo \
+  "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
+  $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null</code></pre>
+
+
+
+<p class="has-ast-global-color-8-color has-text-color wp-block-paragraph">Agora instale o Docker Engine</p>
+
+
+
+<pre class="wp-block-code has-ast-global-color-2-color has-text-color"><code>sudo apt-get update &amp;&amp; sudo apt-get install docker-ce docker-ce-cli containerd.io docker-compose-plugin</code></pre>
+
+
+
+<p class="has-text-align-justify has-ast-global-color-8-color has-text-color wp-block-paragraph">Prontinho! Agora basta dar permissão ao usuário para executar o Docker (sem precisar ficar usando ‘sudo’ toda vida)</p>
+
+
+
+<pre class="wp-block-code has-ast-global-color-2-color has-text-color"><code>sudo usermod -aG docker $USER</code></pre>
+
+
+
+<p class="has-text-align-justify has-ast-global-color-8-color has-text-color wp-block-paragraph">Para ter certeza que está tudo funcionando certinho, execute o comando abaixo. Caso tenha algum erro, tente fechar o terminal e abri-lo novamente. </p>
+
+
+
+<pre class="wp-block-code has-ast-global-color-2-color has-text-color"><code>docker run hello-world</code></pre>
+
+
+
+<p class="has-text-align-justify has-ast-global-color-8-color has-text-color wp-block-paragraph">Se tudo estiver correto, você deverá ver essa tela:</p>
+
+
+
+<figure class="wp-block-image size-large"><img decoding="async" src="https://raw.githubusercontent.com/ricassiocosta/ricassiocosta.me-assets/main/posts/configurar-ambiente-de-windows-wsl2/terminal-docker-hello-world.png" alt=""></figure>
+
+
+
+<p class="has-text-align-justify has-ast-global-color-8-color has-text-color wp-block-paragraph">Para finalizar, instale o Visual Studio Code no seu Windows e instale essa extensão:</p>
+
+
+
+<figure class="wp-block-image aligncenter size-large"><img decoding="async" src="https://raw.githubusercontent.com/ricassiocosta/ricassiocosta.me-assets/main/posts/configurar-ambiente-de-windows-wsl2/wsl-plugin-vs-code-store.png" alt=""></figure>
+
+
+
+<p class="has-text-align-justify has-ast-global-color-8-color has-text-color wp-block-paragraph">Agora só clicar no botão roxo que apareceu no canto inferior esquerdo da tela do VS Code e clicar em “conectar com WSL”.</p>
+
+
+
+<p class="has-text-align-justify has-ast-global-color-8-color has-text-color wp-block-paragraph">Agora sim, basta instalar sua linguagem favorita e partiu codar!</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Copyright © 2026 Ricassio Costa</p>
+        </div>
+    </footer>
+    <script src="../../../../js/script.js"></script>
+</body>
+</html>
