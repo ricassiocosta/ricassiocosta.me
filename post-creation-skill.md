@@ -9,7 +9,7 @@ Esta skill ensina o agente a criar novos posts para o blog estático `ricassioco
 
 ## Regras de Estrutura de Diretórios e Arquivos
 
-1. **Localização**: Todo novo post deve ser criado dentro da pasta `posts/{YYYY}/{MM}/{slug-do-post}/index.html`.
+1. **Localização**: Todo novo post deve ser criado dentro da pasta `posts/{YYYY}/{MM}/{slug-do-post}/`.
 2. **Assets**: As imagens do post devem ser salvas em `assets/images/{YYYY}/{MM}/`.
 
 ## Regras do HTML e Estética
@@ -52,14 +52,14 @@ Todo novo post DEVE seguir o mesmo esqueleto HTML. Não invente novas classes; u
     <header class="site-header">
         <div class="container header-inner">
             <h4 class="site-logo">
-                <a href="../../../../index">ricassiocosta.me</a>
+                <a href="../../../../">ricassiocosta.me</a>
             </h4>
             <!-- Menu mobile toggle omisso aqui por brevidade, copie de um index.html existente -->
             <nav class="main-navigation">
                 <ul>
-                    <li><a href="../../../../index">About</a></li>
+                    <li><a href="../../../../">About</a></li>
                     <li class="current-menu-item"><a href="../../../../posts/">Blog</a></li>
-                    <li><a href="../../../../contacts/index">Contacts</a></li>
+                    <li><a href="../../../../contacts">Contacts</a></li>
                 </ul>
             </nav>
         </div>
@@ -133,7 +133,7 @@ Para manter a formatação legada do WordPress, todas as tags dentro do `.post-c
   ```
 
 ## Atualização do Blog (Página de Posts)
-Ao criar um novo post, certifique-se de instruir (ou você mesmo alterar se tiver permissão) o arquivo `migrate-all.js` ou as páginas de paginação (`posts/index.html`, `posts/page/2/index.html`, etc.) para adicionar o card do novo post, se isso não for feito automaticamente por um script de build. O card do post segue esta estrutura:
+Ao criar um novo post, certifique-se de instruir (ou você mesmo alterar se tiver permissão) o arquivo `migrate-all.js` ou as páginas de paginação (`posts/`, `posts/page/2/`, etc.) para adicionar o card do novo post, se isso não for feito automaticamente por um script de build. O card do post segue esta estrutura:
 
 ```html
 <article class="post-card">
